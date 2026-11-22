@@ -1,0 +1,26 @@
+/* [Lesson Area] [CSS Anatomy]
+A basic CSS syntax look like this:
+selector {
+    property: value;
+}
+- Selector : Target the specific HTML element
+- Property : Specifies which feature we want for the selected selector
+- Value : Specific setting on the property
+
+
+[Multiple selector example]
+HTML:
+<link rel="stylesheet" href="styles.css">
+
+<h1 id="title">Example heading</h1>
+<h2 class="subheading">Example subheading</h2>
+<p>This paragraph is not affected by the selector.</p>
+
+CSS:
+#title, subheading {
+    color: navy;
+}
+
+
+
+*/
