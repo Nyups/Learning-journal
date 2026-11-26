@@ -1,0 +1,37 @@
+/* [HEADING]
+We already know what that is!
+<h1>Heading 1</h1>
+<h2>Heading 2</h2>
+<h3>Heading 3</h3>
+<h4>Heading 4</h4>
+<h5>Heading 5</h5>
+<h6>Heading 6</h6>
+
+
+[The <hr> Element]
+Create an horizontal rule, often used to separate section of content.
+Browser generally display it as a simple line:
+<p>Paragraph 1</p>
+<p>Paragraph 2</p>
+<hr>
+<p>Paragraph 3</p>
+<p>Paragraph 4</p>
+
+
+[The <blockquote> element]
+Used to indicate a section of text that is a quotation from another source.
+<p>Paragraph 1</p>
+<p>Paragraph 2</p>
+<blockquote>I think, therefore I am. (Rene Descartes)</blockquote>
+<p>Paragraph 3</p>
+<p>Paragraph 4</p>
+
+
+[The <a> Element]
+Literally a link. (heyaa!)
+<p>Paragraph 1</p>
+<p>Paragraph 2</p>
+<a href="https://freecodecamp.org/">Visit the freeCodeCamp learn page</a>
+<p>Paragraph 3</p>
+<p>Paragraph 4</p>
+*/

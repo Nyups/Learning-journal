@@ -1,0 +1,47 @@
+/*
+[Inline CSS]
+Inline CSS is written directly within an HTML element using the "style" attribute,
+Applying the style to this specific element.
+For example :
+"<p style="color: green;">Hello i'm inline styled</p>"
+It's generally used for quick one-off styles or to override other style specific element.
+
+
+[Internal CSS]
+Internal CSS is written within the <style> tags in the <head> section of an HTML document.
+It applies styles to the entire page and is useful when you need to style a single document.
+For example :
+<head>
+  <style>
+    p {
+      color: blue;
+    }
+  </style>
+</head>
+<body>
+  <p>This paragraph is styled using internal CSS.</p>
+</body>
+
+In the above example, the internal CSS applies blue text to all the <p> elements on the page.
+
+
+[External CSS]
+External CSS are written in a separate .css file and linked to the HTML document using the <link>
+element in the <head> section.
+It allow us to style multiple pages consistently and is the preferred method in professional
+web development.
+For example:
+HTML file:
+<head>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <p>This paragraph is styled using external CSS.</p>
+</body>
+
+CSS file:
+p {
+  color: red;
+}
+
+*/

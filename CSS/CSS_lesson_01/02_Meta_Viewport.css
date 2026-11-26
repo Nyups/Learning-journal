@@ -1,0 +1,16 @@
+/* [What is Meta Viewport]
+It's a special HTML meta element that give the browser instruction on how to control
+the page's dimensions and scaling on different devices,
+useful for mobile phone and tablet.
+
+For example :
+"<meta name="viewport" content="width=device-width, initial-scale=1.0">"
+-"width=device-width" : Tell the browser to set the width of the page to match the width of the device
+-"initial-scale=1.0" : Sets the initial zoom level when the page is first loaded.
+
+By using the meta viewport element, you're ensuring that your web pages are displayed properly
+on mobiles devices.
+
+Without it, mobile browser will display it as desktop screen width and scale it down.
+Which can result in a poor user experience with tiny text to read.
+*/

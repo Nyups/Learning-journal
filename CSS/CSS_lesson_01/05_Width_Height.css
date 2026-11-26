@@ -1,0 +1,86 @@
+/* [Introduction to Width and Height]
+The Width and Height are used to control the dimension of elements on a webpage.
+
+These properties can be defined in different unit such as Pixel(px),
+Percentage(%), Viewport units(vw,vh), and more.
+
+
+
+[The "Width" and "Height" Properties]
+The "Width" property specifies the width of an element(waw).
+Being set on "auto" by default, this let the browser determine the element's width based
+on its content, parent, and display type.
+For a <div> element, "width: auto;" will make it expand to fill the full width
+of its parent container.
+
+The "height" property specifies the height of an element(:T), similarly,
+the height is also "auto" by default, meaning it will adjust to the content inside.
+
+For example:
+<head>
+  <style>
+    .box {
+      width: 100px;
+      height: 100px;
+      background-color: skyblue;
+    }
+  </style>
+</head>
+<body>
+  <div class="box"></div>
+</body>
+
+In this example we have a <div> element with class named "box".
+This element will be occupying 100px in height and width, with his background color
+being "skyblue".
+
+
+
+[The "min-width" and "min-height" Properties]
+The "min-width" property specifies the minimum width an element can be,
+even if the content inside is smaller, the element won't shrink below this value.
+
+The "min-height" specifies the minimum height an element can be.
+It ensures that the element does not become shorter than the set value.
+
+For example :
+<head>
+  <style>
+    .box {
+      width: 50px; // Ignored due to min-width
+      min-width: 100px;
+      height: 50px; // Ignored due to min-height
+      min-height: 100px;
+      background-color: lightcoral;
+    }
+  </style>
+</head>
+<body>
+  <div class="box"></div>
+</body>
+
+
+
+[The "max-width" and "max-height" Properties]
+The "max-width" specifies the maximum width and element can grow to. even if
+it has enough space for it to be wider.
+
+The "max-height" specifies the maximum height an element can grow to,
+regardless of the content size.
+
+For example:
+<head>
+  <style>
+    .box {
+      width: 200px; // Ignored and set to max 150px width
+      max-width: 150px;
+      height: 200px; // Ignored and set to max 150px height
+      max-height: 150px;
+      background-color: lightgreen;
+    }
+  </style>
+</head>
+<body>
+  <div class="box"></div>
+</body>
+*/
