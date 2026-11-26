@@ -1,3 +1,101 @@
 /*[CSS Combinators]
+CSS combinator are used to define the relationship between selector in CSS.
+They help in selecting element based on their relationship to other element(so romantic)
+which allow for more precise and efficient styling.
 
+
+[Descendant combinator]:
+Used to target elements matched by the second selector if they are
+nested within an ancestor element that match the first selector(??).
+For example:
+HTML:
+<link rel="stylesheet" href="styles.css">
+
+<figure>
+  <img src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/relaxing-cat.jpg" alt="Relaxing Cat">
+  <figcaption>A relaxing cat with a border</figcaption>
+</figure>
+
+Style.CSS:
+figure img {
+  border: 4px solid red;
+}
+
+In the above example, we use the descendant combinator to select all the image element
+inside <figure> element and apply a "solid red border" on all four sides.
+
+
+[Child Combinator ">"]
+Used to select elements that are direct children of a specified parent element.
+This combinator targets only element with a specific parent, making our CSS rules
+more precise and preventing unintended styling of deeper nested element.
+For example:
+HTML:
+<link rel="stylesheet" href="styles.css">
+
+<div class="container">
+  <p>First</p> // Direct child
+  <div>
+    <p>Second</p> // Second child (in another div)
+  </div>
+  <div>
+    <p>Third</p> // So on
+  </div>
+</div>
+
+CSS:
+.container > p {
+  color: blue;
+}
+
+
+
+[Next Sibling Combinator "+"]:
+Used to select an element that immediately follows a specified sibling element.
+This combinator is useful when you want to apply style to an element that directly follows
+another element.
+For example:
+HTML:
+<link rel="stylesheet" href="styles.css">
+
+<figure>
+  <img
+    src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/relaxing-cat.jpg"
+    alt="A cute orange cat lying on its back."
+  />
+  <figcaption>A cute orange cat lying on its back.</figcaption>
+</figure>
+
+CSS:
+img + figcaption {
+  border: 4px solid black;
+}
+
+The example above show what it would look like if we wanted to apply black border around
+the <figcaption> (sibling element of <img>) element.
+
+
+
+[Subsequent-Sibling combinator "~"]:
+Used in CSS to select all sibling of a specified element that come after it.
+Unlike the previous one (next sibling), it target any sibling that follow the
+specified element.
+For example:
+HTML:
+<link rel="stylesheet" href="styles.css">
+
+<div class="container">
+  <h2>Subheading</h2>
+  <p>First paragraph.</p>
+  <p>Second paragraph.</p>
+  <p>Third paragraph.</p>
+  <p>Another paragraph element</p>
+</div>
+
+CSS:
+h2 ~ p {
+  color: green;
+}
+
+The example above turn all <p> element that follow the <h2> green.
 */
