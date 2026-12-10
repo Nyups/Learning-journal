@@ -1,0 +1,13 @@
+Terminal windows / linux:
+tu run a python program on linux we use:
+"python3 program.py"
+On windows we use:
+"python program.py"
+
+
+
+To study after :
+- Binary
+- Binary size (b kb mb gb tb pb)
+- Binary to letter (ascii)
+- rgb (000-255,000-255,000-255)
