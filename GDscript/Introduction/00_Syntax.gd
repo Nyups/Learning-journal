@@ -158,3 +158,43 @@ match day:
 
 #-------------------------------------------------------------------------------------------------------------
 
+# [Loops]
+# Execute code repeatedly
+
+# [For Loop]
+# To write a for loop we can go like :
+for i in range(5):
+    print(i) # Output will be : 1 2 3 4 5
+
+# We can also loop through Arrays like so :
+var inventory = ["Laptop", "Potion", "Shield"]
+
+for item in inventory:
+    print(item)
+
+
+# [While Loop]
+# A loop that repeat as long its condition remain true.
+var health = 100
+
+while health > 0:
+    health -= 25
+    print(health)
+
+#-------------------------------------------------------------------------------------------------------------
+
+# [Function and return values]
+# Declaring a function look like so :
+func calculate_damage(attack, defense):
+    return attack - defense
+
+func _ready():
+    var damage = calculate_damage(50, 20)
+    print(damage) # Output 30
+
+# We can also specify the return type :
+func calculate_damage(attack: int, defense: int) -> int:
+    return attack - defense
+# This is called Static typing.
+
+#-------------------------------------------------------------------------------------------------------------
