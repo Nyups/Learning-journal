@@ -84,3 +84,77 @@ player["level"] = 5                 # Level have been added to the Player librar
 #-------------------------------------------------------------------------------------------------------------
 
 # [If / Else condition]
+# We can write an if we go :
+var health = 50
+
+if health > 0:
+    print("PLayer is alive")
+
+
+# [IF else] statement look like :
+var health = 0
+
+if health > 0:
+    print("Player is alive")
+else:
+    print("Player is dead")
+
+
+# [elif statement] look like :
+var health = 50
+
+if health > 75:
+    print("Healthy")
+elif health > 25:
+    print("Injured")
+else:
+    print("Critical condition")
+
+# Comparison operatos :
+#- "=="   :                           Equale to
+#- "!="   :                           Not equal to
+#- ">"    :                           Greater than
+#- "<"    :                           Less than
+#- ">="   :                           Greater than or equal
+#- "<="   :                           Less than or equal
+
+# [Logical operator]
+# We can combine condition like so:
+var health = 80
+var has_potion = true
+
+if health < 50 and has_potion:
+    print("I could drink a potion right now...")
+
+# Operators
+# "and"   :                             Both conditions must be true
+# "or"    :                             At least one condition must be true
+# "not"   :                             Reverses a boolean
+
+#-------------------------------------------------------------------------------------------------------------
+
+# [Switch[Match]]
+# GDScript uses a similar structure called "match" :
+var character_class = "warrior"
+
+match character_class:
+    "warrior":
+        print("Uses swords")
+    "Mage":
+        print("Uses magic")
+    "Archer":
+        print("Uses bows")
+    _: # default when nothing match
+        print("Unknown class") 
+
+# We can also combine multiple possibilities :
+var day = "Saturday"
+
+match day:
+    "Saturday", "Sunday":
+        print("Weekend!")
+    _:
+        print("Weekday!")
+
+#-------------------------------------------------------------------------------------------------------------
+
