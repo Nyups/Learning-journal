@@ -1,0 +1,2 @@
+npm create vue@latest
+to create a new vue project.

@@ -10,8 +10,8 @@ float("3.14")                                   # Convert to a Decimal
 bool(1)                                         # Convert to a Boolean
 len("Hello")                                    # Get length
 range(5)                                        # Generate a range
-min(5,2)                                        # Get smallest value
-max(5, 2)                                       # Get largest value
+min(5,2)                                        # Return the smallest value amongst provided numbers
+max(5, 2)                                       # Return the largest value amongst provided numbers
 abs(-10)                                        # Get absolute value
 clamp(15, 0, 10)                                # Restrict a Value
 Round(3.6)                                      # Round a number
