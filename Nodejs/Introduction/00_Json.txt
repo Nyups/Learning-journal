@@ -1,0 +1,73 @@
++--------------------------------- [What is JSON] ---------------------------------+
+JSON (JavaScript-Object-Notation) is a popular, language-language independent,
+standard format for storing and exchanging data.
+
+Adopted by ECMA international, an industry association founded in 1961 to standardize
+information and communication systems, JSON has become the facto standard that
+facilitates storing and sending data between all programming languages.
+
++--------------------------------- [||||||||||||] ---------------------------------+
+
+
+
+--------------------------------- [Common use of JSON] ---------------------------------
+JSON is heavily used to facilitates data transfer in web application between a client,
+such as a web browser, and a server.
+
+A typical example where such data transfer occurs is when you fill out a web form.
+The form data is converted from HTML to JavaScript objects to JSON object and
+sent to a remote web server for processing.
+These transactions could be as simple as entering a search engine query to a
+multi-page job application.
+
+When companies make their data public for other applications, like Spotify
+sharing its music library or Google sharing its map data, the information 
+is formatted in JSON.
+This way, any application, regardless of the language, can collect
+and parse the data.
+
+Here's some popular web APIs that utilize JSON in data exchange :
+- Google Maps
+- Google Auth 2.0 Authentication
+- Facebook Social Graph API
+- Spotify Music Web API
+- LinkedIn Profile API
+
++--------------------------------- [||||||||||||] ---------------------------------+
+
+
+
+--------------------------------- [JSON Syntax] ---------------------------------
+Since JSON is derived from the JavaScript programming language,
+its appearance is similar to that of JavaScript objects.
+
+A sample JSON object would look like this:
+
+{
+  "student": {
+    "name": "Rumaisa Mahoney",
+    "age": 30,
+    "fullTime": true,
+    "languages": [ "JavaScript", "HTML", "CSS" ],
+    "GPA": 3.9,
+    "favoriteSubject": null
+  }
+}
+
+Note that Property name in JSON must be wrapped in double quotes, "".
+And that JSON does not support comments.
+
+While the same object in JavaScript would look like :
+
+{
+  "student": {
+    name: "Rumaisa Mahoney",  // notice that we miss the "" 
+    "age": 30,
+    "fullTime": true,
+    "languages": [ "JavaScript", "HTML", "CSS", ],
+    "GPA": 3.9,
+    'favoriteSubject': null
+  }
+}
+
++--------------------------------- [||||||||||||] ---------------------------------+
