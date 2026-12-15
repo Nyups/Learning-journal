@@ -1,0 +1,207 @@
+--------------------------------- [NodeJs Command] ---------------------------------
+
+-"node -v"  :                                   Check the installed NodeJs version
+-"node program.js" :                            Run the designated program (program is a placeholder)
+-"node" :                                       Enter the REPL
+-"require('module').builtinModules" :           Display all the core modules.
+
++--------------------------------- [||||||||||||] ---------------------------------+
+
+
+
+--------------------------------- [Modularity] ---------------------------------
+Modularity is a software design technique where one program
+has distinct parts. each providing a single piece of the overall functionality.
+These separate module come together to build a cohesive whole.
+
+Modularity is essential to create scalable programs that incorporate
+libraries and frameworks and separate the program's concerns into manageable
+chunks.
+
+Essentially,a module is a collection of code located in a file.
+Instead of having an entire program located in a single file, code
+is organized into separate files based on the concerns they
+address.
+
+These files can be imported into other files by using the "require()"
+function.
++--------------------------------- [||||||||||||] ---------------------------------+
+
+
+
+--------------------------------- [Console Module] ---------------------------------
+One of the most commonly used NodeJs core modules is the console modules.
+
+In NodeJs, the terminal is used to send and receive text feedback to
+and from a program, often for debugging purpose. (Just like in the browser)
+
+The console object provides many of the same familiar methods such as:
+-console.log()
+-console.table()
+-console.assert()
+
+Since console is a global module, its methods can be accessed from anywhere,
+and the require() function is not necessary.
+
+Some example:
+const petsArray = ['dog', 'cat', 'bird', 'monkey'];
+
+console.log(petsArray);
+console.table(petsArray);
+console.assert(petsArray.length > 5);
+
+Output:
+[ 'dog', 'cat', 'bird', 'monkey' ]
+┌─────────┬──────────┐
+│ (index) │ Values   │
+├─────────┼──────────┤
+│ 0       │ 'dog'    │
+│ 1       │ 'cat'    │
+│ 2       │ 'bird'   │
+│ 3       │ 'monkey' │
+└─────────┴──────────┘
+Assertion failed
++--------------------------------- [||||||||||||] ------------------------------+
+
+
+
+--------------------------------- [Process Module] ---------------------------------
+In computer science, a process is an instance of a computer program
+that is being executed.
+Node has a global process object with useful methods and information about
+the current process.
+
+[process.argv]----------------------:
+The "process.argv" property holds an array of command-line Values
+provided when the current process was initiated.
+
+The first element in the array is the absolute path to where Node is installed
+on the machine.
+
+The second element in the array is the path to the file that
+was executed to start the process.
+
+Any subsequent elements will be additional command-line arguments
+that were provided when the process was initiated.
+COmmand-line argument are separated from one another by spaces.
+
+Given the following in "myProgram.js":
+console.log(process.argv);
+
+If we execute this command:
+"node myProgram.js testing several features"
+
+The output will be like:
+[
+  '/usr/bin/node',
+  '/path/to/file/myProgram.js',
+  'testing',
+  'several',
+  'features'
+]
+--------------------------------------------
+
+[process.env]----------------------
+The "process.env" property is zn object that stores and controls information
+about the environment in which the process is currently running.
+
+For example; the process.env object contains a PWD property,
+which hold a string indicating the absolute path of the directory
+from which the current process was executed.
+
+It can be useful to have some if/else logic in a program depending
+on the current environment--
+a web application in development phase might perform different
+tasks than when it's live to users.
+We could store this information in "process.env".
+
+
+One convention is to add a property to "process.env" with the key "NODE_ENV"
+and a value of either "production" or "development".
+First, we can use a command-line argument to set the "NODE_ENV" property:
+----------------------
+if (process.argv[2] && process.argv[2] === 'dev') {
+  process.env.NODE_ENV === 'development'
+} else {
+  process.env.NODE_ENV === 'production'
+}
+----------------------
+Given this code, "node myProgram.js dev" will set the environment to development
+mode, while "node myProgram.js", or any argument beside "dev", will
+set it to production mode.
+
+Then, we can specify different functionality based on the desired
+execution environment:
+----------------------
+if (process.env.NODE_ENV === 'development') {
+  startDevelopmentServer();
+  console.log('Testing! Testing! Does everything work?');
+} else if (process.env.NODE_ENV === 'production') {
+  startProductionServer();
+}
+----------------------
+
+[process.memoryUsage()]----------------------
+The "process.memoryUsage()" method returns information on the CPU demands of
+the current process.
+It returns a property that look similar to this:
+{
+  rss: 59510784,
+  heapTotal: 8753152,
+  heapUsed: 5725128,
+  external: 2362673,
+  arrayBuffers: 10529
+}
+"Heap" can mean different things in different contexts:
+a heap can refer to a specific data structure, but it can also
+refer to a block of computer memory(our example).
+
+the "heapUsed" property will be a number representing how many
+bytes of memory the current process is using.
+
+--------------------------------------------
+
++--------------------------------- [||||||||||||] ------------------------------+
+
+
+
+--------------------------------- [OS Module] ---------------------------------
+When developing or debugging an app, it can be helpful to have information about
+the computer, operating system, and network on witch the program is running.
+
+Unlike process and console, the "os" module is not global,
+so it must be imported into a file in order to gain access to its methods.
+We can include the os module like this:
+----------------------
+const os = require('os');
+----------------------
+
+With the "os" module saved to the os variable, we can access methods such as:
+-"type" :                   Return the computer operating system.
+-"arch" :                   Return the operating system GPU architecture.
+-"networkInterfaces" :      Return network information such as IP and MAC addresses
+-"homedir" :                Return the current user's home directory.
+-"hostname" :               Return the hostname of the operating system
+-"uptime" :                 Return the system uptime in seconds
+
+For example :
+----------------------
+const os = require('os');
+
+const local = {  
+  'Home Directory': os.homedir(),    
+  'Operating System': os.type(),
+  'Last Reboot': os.uptime()
+}
+----------------------
+
+The output could look like something along:
+----------------------
+{
+  'Home Directory': '/Users/luca',
+  'Operating System': 'Darwin',
+  'Time since reboot': 86997
+}
+----------------------
+
++--------------------------------- [||||||||||||] ------------------------------+
