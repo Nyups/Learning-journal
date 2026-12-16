@@ -1,0 +1,118 @@
+--------------------------------- [Util Module] ---------------------------------
+The term "utility function" describe outlier function that are used to maintain
+code and debug certain aspect of program's functionality.
+Utility function don't necessarily create new features in a program,
+but we can think of them as internal tools used to maintain and debug code.
+
+The "util" core module contains methods specifically designed for these
+purposes.
+It is not a global module so we must import it the same way ae import
+the "os" module:
+----------------------
+const util = require('util');
+----------------------
+Once imported, we have access to many useful objects and methods within the
+"util" module.
+
+
+[util.types]----------------------
+One important object is "types", which provides methods for runtime type-checking
+in Node.
+----------------------
+const util = require('util');
+
+const today = new Date();
+const earthDay = 'April 22, 2022';
+
+console.log(util.types.isDate(today));
+console.log(util.types.isDate(earthDay));
+----------------------
+In the preceding code, we import the "util" module.
+Next, we declare two variables: "today" stores today's date as an instance of the "Date"
+object, and "earthDay" stores the date of Earth Day as a string.
+We then log the results of type-checking each variable using "util.types.isDate()".
+
+The ".isDate()" method checks for Date object and return a boolean value.
+[true/false].
+
+Since "today" is a "Date" object it return [true],
+and since earthDay is a string, it return [false].
+
+There is also a shortcut for directly importing the types object.
+This is particularly if we plan to use type-checking functions,
+but not any other functionality from "util" :
+----------------------
+const type = require('util/types');
+
+console.log(types.isAsyncFunction(async () => {}));
+----------------------
+
+[util.promisify]----------------------
+Another important util method is .promisify(), which turns callback functions
+into promises. As you likely know,
+asynchronous programming is essential to Node.js.
+----------------------
+function getUser(id, callback) {
+  return setTimeout(() => {
+    if (id === 5) { //*
+      callback(null, { nickname: 'Teddy' }); 
+    } else { //**
+      callback(new Error('User not found'));
+    }
+  }, 1000);
+}
+
+function callback (error, user) {
+  if (error) {
+    console.error(error.message);
+    return;
+  }
+
+  console.log(`User found! Their nickname is: ${user.nickname}`);
+}
+
+getUser(1, callback); // Prints: User not found
+getUser(5, callback); // Prints: User found! Their nickname is: Teddy
+----------------------
+The code above have a function that queries a database for a specified user ID.
+"getUser" methods are very common  in back-end applications, and many will also
+support error first callbacks.
+Since a database query typically take longer to run than other operations, we simulate
+the query using "setTimeout()", which execute a callback function after 1 second.
+
+*If the user with the specified ID is found, the callback function is executed
+with "null" passed as the argument for the error parameter, and an object containing
+the returned user information is passed as an argument for the "user" parameter.
+
+**If the user is not found, the callback function is executed,
+passing in a new "Error" as the argument for the error parameter.
+A second argument for the user is not necessary since the function will return
+in the case of an error.
+
+This way of handling this function seems a bit convoluted these days,
+but with .promisify(), we can easily change it into a modern, cleaner,
+more maintainable version of itself:
+----------------------
+const util = require('util');
+
+const getUserPromise = util.promisify(getUser);
+
+async function tryToGetUser(id) {
+  try {
+    const user = await getUserPromise(id);
+    console.log(`User found! Their nickname is: ${user.nickname}`);
+  } catch(e) {
+    console.error('User not found');
+  }
+}
+
+tryToGetUser(1); // Prints: User not found
+tryToGetUser(5); // Prints: User found! Their nickname is: Teddy
+----------------------
+We declare a "getUserPromise" variable that stores the getUser method turned
+into a promise using the .promisify() method.
+With that in place we're able to use getUserPromise() with async/await syntax
+(or we could also use the .then() and .catch() methods) to
+resolves the promise returned or catch any errors.
+
++--------------------------------- [||||||||||||] ---------------------------------+
